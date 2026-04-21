@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: backend-base
+    container_name: retell-exporter-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - RETELL_API_KEY=${RETELL_API_KEY}
+      - EXPORT_ROOT=/app/exports
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./exports:/app/exports
+      - ./backend/.env:/app/backend/.env
+    working_dir: /app/backend
+    command: python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/columns"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: retell-exporter-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - backend
+    command: npm start
+
+volumes:
+  exports:
