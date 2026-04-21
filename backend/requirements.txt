@@ -1,0 +1,52 @@
+# ─── Core API ─────────────────────────────────────────────
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+retell-sdk==5.25.0
+python-dotenv==1.1.0
+httpx==0.27.0
+requests==2.32.3
+
+# ─── AI / ML (stable + compatible) ───────────────────────
+torch==2.2.2
+torchvision==0.17.2
+torchaudio==2.2.2
+transformers==4.41.2
+accelerate==0.30.1
+huggingface_hub==0.23.4
+sentencepiece==0.2.0
+openai-whisper==20240930
+safetensors==0.4.3
+datasets==2.19.1
+
+# ─── Data / scientific ───────────────────────────────────
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.1
+scikit-learn==1.5.0
+
+# ─── Async / networking ──────────────────────────────────
+aiohttp==3.9.5
+websocket-client==1.8.0
+trio==0.25.0
+trio-websocket==0.11.1
+
+# ─── Utilities ───────────────────────────────────────────
+tqdm==4.66.4
+psutil==5.9.8
+packaging==24.0
+regex==2024.5.15
+certifi==2024.6.2
+urllib3==2.2.1
+
+# ─── Parsing / HTML (if scraping needed) ─────────────────
+lxml==5.2.2
+soupsieve==2.5
+
+# ─── AWS (optional but useful) ───────────────────────────
+boto3==1.34.131
+botocore==1.34.131
+
+# ─── Dev tools (optional) ────────────────────────────────
+pytest==8.2.1
+black==24.4.2
+ruff==0.4.4
