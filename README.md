@@ -2,6 +2,14 @@
 
 Export voice calls from Retell and transcribe them locally using Whisper.
 
+**Why local:** call audio is the most sensitive artifact a voice agent produces. Transcription
+runs on your machine (Whisper large-v3, GPU-accelerated when available) and never crosses
+another trust boundary.
+**How:** async export jobs with live progress and logs streamed over SSE; one
+`docker-compose up` runs the FastAPI backend and Next.js frontend.
+
+**Full case study:** https://hammadahmad.co.uk/projects/voiceflow
+
 ## Setup
 
 ### Backend
