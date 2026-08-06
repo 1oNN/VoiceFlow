@@ -7,6 +7,8 @@ runs on your machine (Whisper large-v3, GPU-accelerated when available) and neve
 another trust boundary.
 **How:** async export jobs with live progress and logs streamed over SSE; one
 `docker-compose up` runs the FastAPI backend and Next.js frontend.
+**Scale:** built for full-history exports, not samples — a single run pages through your
+entire Retell account, 2,100+ calls or everything you've ever recorded.
 
 **Full case study:** https://hammadahmad.co.uk/projects/voiceflow
 
@@ -49,11 +51,20 @@ Frontend will be at `http://localhost:3000`
 1. Paste your Retell API key in the UI
 2. Select which columns you want to export
 3. Optionally filter by date range
-4. Click export and it'll fetch calls from Retell
+4. Click export and it'll page through every call in your Retell account
 5. Downloads audio and runs Whisper transcription locally
 6. Exports everything to a JSON file
 
 The whole thing runs async so you can watch progress in real-time.
+
+### Scale
+
+There's no ceiling on how many calls a single run handles. The exporter follows Retell's
+pagination keys until the account is exhausted, so a 2,100+ call history exports in one
+job — as does a 20,000 call history. The practical limit is wall-clock time: transcription
+is the slow part (see [Notes](#notes)), not fetching.
+
+Narrow the workload with the date-range filter if you only want a slice.
 
 ## API
 
@@ -61,7 +72,8 @@ The whole thing runs async so you can watch progress in real-time.
 Get available columns from first call metadata. Pass API key as query param.
 
 ### POST `/api/run`
-Start an export job. Send:
+Start an export job. This exports **all** matching calls; `limit` is the per-request page
+size (1-1000, default 250), not a cap on the total. Send:
 ```json
 {
   "export_root": "./exports",
@@ -89,6 +101,9 @@ Get results when done.
 
 ### GET `/api/logs/{job_id}`
 Stream logs via SSE.
+
+### POST `/api/cancel/{job_id}`
+Stop a running job. Useful for aborting a full-history export partway through.
 
 ## Structure
 
@@ -139,6 +154,8 @@ Access at `http://localhost:3000`
 - Transcription takes a while - 5-10 min per hour of audio on CPU
 - Model is cached after first download
 - Uses GPU if available (much faster)
+- Large exports are long-running by nature: at 2,100+ calls, plan for an overnight run on
+  CPU. Progress and logs stream the whole time, and the job can be cancelled mid-run.
 
 ## Troubleshooting
 
