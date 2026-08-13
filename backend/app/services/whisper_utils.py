@@ -1,5 +1,5 @@
 """
-Whisper helpers – v2
+Whisper helpers, v2
 • GPU if compatible, else silent CPU fallback
 • One‑time model download to backend/models/whisper‑large‑v3
 """
@@ -33,7 +33,7 @@ def ensure_model_cached(log: Callable = lambda *_: None) -> pathlib.Path:
     Detects corrupted caches and re‑downloads automatically.
     """
     if MODEL_CACHE_DIR.exists() and _weights_exist(MODEL_CACHE_DIR):
-        log("Whisper model already cached – skipping download.")
+        log("Whisper model already cached, skipping download.")
         return MODEL_CACHE_DIR
 
     if MODEL_CACHE_DIR.exists():  # but missing weights → wipe
